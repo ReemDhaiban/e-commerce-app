@@ -18,6 +18,7 @@ class TImages {
 //sign up
 
 static const String deliveredEmailIllustration= "assets/animations/email.gif";
+static const String loaderAnimation = "assets/animations/loader_animation.json";
 static const String staticSuccessIlustration= "assets/images/success_screen/checked.png";
 
 //forget password
