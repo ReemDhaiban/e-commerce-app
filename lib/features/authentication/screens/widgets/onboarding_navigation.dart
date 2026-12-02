@@ -5,7 +5,7 @@ import '../../../../utils/constants/colors.dart';
 import '../../../../utils/constants/sizes.dart';
 import '../../../../utils/device/device_utility.dart';
 import '../../../../utils/helpers/helper_functions.dart';
-import '../../coontrollers_onboarding/onboarding_controllers.dart';
+import '../../controllers_onboarding/onboarding_controllers.dart';
 class OnBoardingDotNavigation extends StatelessWidget {
   const OnBoardingDotNavigation({
     super.key,

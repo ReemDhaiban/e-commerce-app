@@ -1,4 +1,4 @@
-import 'package:e_commerce/common/widgets/products/product_card_horozontal.dart';
+import 'package:e_commerce/common/widgets/products/product_card_horizontal.dart';
 import 'package:e_commerce/utils/constants/image_strings.dart';
 import 'package:flutter/material.dart';
 import '../../../../common/widgets/appbar/appbar.dart';

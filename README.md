@@ -65,7 +65,7 @@ lib/
 You need the [Flutter SDK](https://docs.flutter.dev/get-started/install) installed.
 
 ```bash
-git clone https://github.com/rdaiban98-hash/e-commerce-app.git
+git clone https://github.com/ReemDhaiban/e-commerce-app.git
 cd e-commerce-app
 flutter pub get
 flutter run

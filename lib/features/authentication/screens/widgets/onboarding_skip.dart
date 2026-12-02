@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../utils/constants/sizes.dart';
 import '../../../../utils/device/device_utility.dart';
-import '../../coontrollers_onboarding/onboarding_controllers.dart';
+import '../../controllers_onboarding/onboarding_controllers.dart';
 
 class OnBoardingSkip extends StatelessWidget {
   const OnBoardingSkip({
