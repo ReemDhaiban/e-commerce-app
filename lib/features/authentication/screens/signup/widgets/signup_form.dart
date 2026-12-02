@@ -1,9 +1,7 @@
-import 'package:e_commerce/features/authentication/screens/signup/verify_email.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:iconsax/iconsax.dart';
-
+import 'package:get/get.dart';
+import 'package:e_commerce/features/authentication/controllers/signup/signup_controller.dart';
 import '../../../../../utils/constants/colors.dart';
 import '../../../../../utils/constants/sizes.dart';
 import '../../../../../utils/constants/text_strings.dart';
@@ -15,6 +13,7 @@ class TSignupForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.put(SignupController());
     return Form(
       child: Column(
         children: [
@@ -22,6 +21,7 @@ class TSignupForm extends StatelessWidget {
             children: [
               Expanded(
                 child: TextFormField(
+                  controller: controller.firstName,
                   expands: false,
                   decoration: const InputDecoration(
                     labelText: TTexts.firstName,
@@ -32,6 +32,8 @@ class TSignupForm extends StatelessWidget {
               SizedBox(width: TSizes.spaceBtwInputFields),
               Expanded(
                 child: TextFormField(
+                  controller: controller.lastName,
+
                   expands: false,
                   decoration: const InputDecoration(
                     labelText: TTexts.lastName,
@@ -45,6 +47,8 @@ class TSignupForm extends StatelessWidget {
 
           ///username
           TextFormField(
+            controller: controller.username,
+
             expands: false,
             decoration: const InputDecoration(
               labelText: TTexts.username,
@@ -55,6 +59,7 @@ class TSignupForm extends StatelessWidget {
 
           ///email
           TextFormField(
+            controller: controller.email,
             decoration: const InputDecoration(
               labelText: TTexts.email,
               prefixIcon: Icon(Iconsax.direct),
@@ -64,6 +69,8 @@ class TSignupForm extends StatelessWidget {
 
           ///phoneNumber
           TextFormField(
+            controller: controller.phoneNumber,
+
             decoration: const InputDecoration(
               labelText: TTexts.phoneNo,
               prefixIcon: Icon(Iconsax.call),
@@ -74,6 +81,7 @@ class TSignupForm extends StatelessWidget {
 
           ///password
           TextFormField(
+            controller: controller.password,
             obscureText: true,
             decoration: const InputDecoration(
               labelText: TTexts.password,
@@ -131,7 +139,7 @@ class TSignupForm extends StatelessWidget {
           SizedBox(
             width: double.infinity,
             child: ElevatedButton(
-              onPressed: () => Get.to(() => VerifyEmailScreen()),
+              onPressed: () => controller.signup(),
               child: const Text(TTexts.createAccount),
             ),
           ),
