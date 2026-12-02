@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "391156481255",
+    "project_id": "e-commerce-store-3937a",
+    "storage_bucket": "e-commerce-store-3937a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:391156481255:android:706139af1895deabf27642",
+        "android_client_info": {
+          "package_name": "com.reemdhaiban.tstore"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDhVOH4gB3xxtMX9-5zMVU-VExD8sagGFc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
