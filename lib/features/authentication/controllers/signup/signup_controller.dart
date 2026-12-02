@@ -14,10 +14,12 @@ class SignupController extends GetxController {
   final email = TextEditingController();
   final phoneNumber = TextEditingController();
   final password = TextEditingController();
+  final signupFormKey = GlobalKey<FormState>();
 
   /// Runs when the user taps "Create Account"
   Future<void> signup() async {
     try {
+      if (!signupFormKey.currentState!.validate()) return;
       await AuthenticationRepository.instance.registerWithEmailAndPassword(
         email.text.trim(),
         password.text.trim(),

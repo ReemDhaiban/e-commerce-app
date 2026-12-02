@@ -5,6 +5,7 @@ import 'package:e_commerce/features/authentication/controllers/signup/signup_con
 import '../../../../../utils/constants/colors.dart';
 import '../../../../../utils/constants/sizes.dart';
 import '../../../../../utils/constants/text_strings.dart';
+import 'package:e_commerce/utils/validators/validation.dart';
 
 class TSignupForm extends StatelessWidget {
   const TSignupForm({super.key, required this.dark});
@@ -15,6 +16,7 @@ class TSignupForm extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.put(SignupController());
     return Form(
+      key: controller.signupFormKey,
       child: Column(
         children: [
           Row(
@@ -22,6 +24,7 @@ class TSignupForm extends StatelessWidget {
               Expanded(
                 child: TextFormField(
                   controller: controller.firstName,
+                  validator: (value) => TValidator.validateEmptyText('First name', value),
                   expands: false,
                   decoration: const InputDecoration(
                     labelText: TTexts.firstName,
@@ -33,7 +36,7 @@ class TSignupForm extends StatelessWidget {
               Expanded(
                 child: TextFormField(
                   controller: controller.lastName,
-
+                  validator: (value) => TValidator.validateEmptyText('Last name', value),
                   expands: false,
                   decoration: const InputDecoration(
                     labelText: TTexts.lastName,
@@ -48,7 +51,7 @@ class TSignupForm extends StatelessWidget {
           ///username
           TextFormField(
             controller: controller.username,
-
+            validator: (value) => TValidator.validateEmptyText('Username', value),
             expands: false,
             decoration: const InputDecoration(
               labelText: TTexts.username,
@@ -60,6 +63,7 @@ class TSignupForm extends StatelessWidget {
           ///email
           TextFormField(
             controller: controller.email,
+            validator: (value) => TValidator.validateEmail(value),
             decoration: const InputDecoration(
               labelText: TTexts.email,
               prefixIcon: Icon(Iconsax.direct),
@@ -70,7 +74,7 @@ class TSignupForm extends StatelessWidget {
           ///phoneNumber
           TextFormField(
             controller: controller.phoneNumber,
-
+            validator: (value) => TValidator.validatePhoneNumber(value),
             decoration: const InputDecoration(
               labelText: TTexts.phoneNo,
               prefixIcon: Icon(Iconsax.call),
@@ -82,6 +86,7 @@ class TSignupForm extends StatelessWidget {
           ///password
           TextFormField(
             controller: controller.password,
+            validator: (value) => TValidator.validatePassword(value),
             obscureText: true,
             decoration: const InputDecoration(
               labelText: TTexts.password,

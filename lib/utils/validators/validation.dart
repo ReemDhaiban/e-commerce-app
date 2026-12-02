@@ -41,4 +41,23 @@ class TValidator {
 
     return null;
   }
+
+  static String? validateEmptyText(String fieldName, String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return '$fieldName is required.';
+    }
+    return null;
+  }
+
+  static String? validatePhoneNumber(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'Phone number is required.';
+    }
+    // Saudi mobile: 05 then 8 digits, like 0512345678
+    final phoneRegExp = RegExp(r'^05\d{8}$');
+    if (!phoneRegExp.hasMatch(value)) {
+      return 'Enter a valid number like 0512345678.';
+    }
+    return null;
+  }
 }
