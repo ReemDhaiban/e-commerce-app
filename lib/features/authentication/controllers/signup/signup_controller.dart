@@ -15,11 +15,19 @@ class SignupController extends GetxController {
   final phoneNumber = TextEditingController();
   final password = TextEditingController();
   final signupFormKey = GlobalKey<FormState>();
+  final hidePassword = true.obs;
+  final privacyPolicy = false.obs;
 
   /// Runs when the user taps "Create Account"
   Future<void> signup() async {
     try {
       if (!signupFormKey.currentState!.validate()) return;
+
+      if (!privacyPolicy.value) {
+        Get.snackbar('Accept Privacy Policy',
+            'Please agree to the Privacy Policy and Terms of Use.');
+        return;
+      }
       await AuthenticationRepository.instance.registerWithEmailAndPassword(
         email.text.trim(),
         password.text.trim(),

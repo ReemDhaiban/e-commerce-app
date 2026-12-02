@@ -84,14 +84,22 @@ class TSignupForm extends StatelessWidget {
           SizedBox(height: TSizes.spaceBtwInputFields),
 
           ///password
-          TextFormField(
-            controller: controller.password,
-            validator: (value) => TValidator.validatePassword(value),
-            obscureText: true,
-            decoration: const InputDecoration(
-              labelText: TTexts.password,
-              prefixIcon: Icon(Iconsax.password_check),
-              suffixIcon: Icon(Iconsax.eye_slash),
+          Obx(
+                () => TextFormField(
+              controller: controller.password,
+              validator: (value) => TValidator.validatePassword(value),
+              obscureText: controller.hidePassword.value,
+              decoration: InputDecoration(
+                labelText: TTexts.password,
+                prefixIcon: const Icon(Iconsax.password_check),
+                suffixIcon: IconButton(
+                  onPressed: () => controller.hidePassword.value =
+                  !controller.hidePassword.value,
+                  icon: Icon(controller.hidePassword.value
+                      ? Iconsax.eye_slash
+                      : Iconsax.eye),
+                ),
+              ),
             ),
           ),
           SizedBox(height: TSizes.spaceBtwInputFields),
@@ -102,8 +110,13 @@ class TSignupForm extends StatelessWidget {
               SizedBox(
                 width: 24,
                 height: 24,
-                child: Checkbox(value: true, onChanged: (value) {}),
-              ),
+                child: Obx(
+                      () => Checkbox(
+                    value: controller.privacyPolicy.value,
+                    onChanged: (value) => controller.privacyPolicy.value =
+                    !controller.privacyPolicy.value,
+                  ),
+                ),              ),
               const SizedBox(width: TSizes.spaceBtwItems),
               Text.rich(
                 TextSpan(
